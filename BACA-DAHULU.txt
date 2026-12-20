@@ -1,0 +1,13 @@
+KAD KAHWIN NETLIFY
+
+Kandungan:
+- index.html: paparan kad kahwin
+- netlify/functions/api.js: pengantara Netlify ke Google Apps Script
+- netlify.toml: tetapan folder fungsi Netlify
+
+PENTING:
+Sebelum RSVP dan ucapan boleh berfungsi, masukkan pembolehubah persekitaran
+GOOGLE_SCRIPT_URL di Netlify dengan nilai URL Web App Google Apps Script
+yang berakhir dengan /exec.
+
+Jangan letakkan URL ini dalam kod HTML atau kongsi akses akaun Google.
