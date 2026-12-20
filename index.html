@@ -299,9 +299,8 @@
           if (body) body.classList.remove('overflow-hidden');
         }, 2000);
       } catch (err) {
-        var c = document.getElementById('cover-screen');
-        if (c) c.style.display = 'none';
-        if (document.body) document.body.classList.remove('overflow-hidden');
+        // Jika animasi gagal, kekalkan sampul supaya tetamu masih boleh mencuba membuka jemputan.
+        console.error('Ralat semasa membuka sampul jemputan:', err);
       }
     };
   </script>
@@ -2390,8 +2389,8 @@
 
           document.getElementById('rsvp-submit-btn').disabled = true;
           document.getElementById('wish-submit-btn').disabled = true;
-          document.getElementById('cover-screen').classList.add('opened');
-          document.getElementById('app-body').classList.remove('overflow-hidden');
+          // Jangan tutup sampul secara automatik apabila API gagal.
+          // Tetamu masih boleh melihat dan menekan butang Buka Jemputan.
         }
       }
 
