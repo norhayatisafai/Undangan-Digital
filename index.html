@@ -2,9 +2,9 @@
 <html lang="ms" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <base target="_self">
+  <base target="_top">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Walimatulurus | </title>
+  <title>Kenduri Kesyukuran | <?= initialSettings.coupleShortName || "" ?></title>
   
   <!-- Google Fonts: Cormorant Garamond (Serif), Great Vibes (Script), Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -299,8 +299,9 @@
           if (body) body.classList.remove('overflow-hidden');
         }, 2000);
       } catch (err) {
-        // Jika animasi gagal, kekalkan sampul supaya tetamu masih boleh mencuba membuka jemputan.
-        console.error('Ralat semasa membuka sampul jemputan:', err);
+        var c = document.getElementById('cover-screen');
+        if (c) c.style.display = 'none';
+        if (document.body) document.body.classList.remove('overflow-hidden');
       }
     };
   </script>
@@ -374,24 +375,24 @@
 </svg>
         <!-- Kandungan Sampul -->
         <div class="relative z-10 flex flex-col items-center">
-          <span class="uppercase tracking-[0.28em] text-xs font-medium text-sageDark mb-4">Walimatulurus</span>
+          <span class="uppercase tracking-[0.28em] text-xs font-medium text-sageDark mb-4">Kenduri Kesyukuran</span>
           
           <!-- Monogram Bingkai -->
           <div class="w-20 h-20 rounded-full border border-champagne/50 flex items-center justify-center mb-5 bg-ivory/80 shadow-sm">
-            <span id="cover-monogram" class="font-serif text-2xl tracking-widest text-champagneDark font-semibold"></span>
+            <span id="cover-monogram" class="font-serif text-2xl tracking-widest text-champagneDark font-semibold"><?= initialSettings.monogram || '' ?></span>
           </div>
 
           <!-- Nama Pasangan -->
           <div class="romantic-rule" aria-hidden="true"><span>✧</span></div>
-          <h1 id="cover-couple-names" class="font-script text-4xl sm:text-5xl text-charcoal leading-tight mb-2"></h1>
+          <h1 id="cover-couple-names" class="font-script text-4xl sm:text-5xl text-charcoal leading-tight mb-2"><?= initialSettings.coupleShortName || '' ?></h1>
           
-          <p id="cover-date" class="font-serif text-lg sm:text-xl text-charcoalLight tracking-wide mb-8"></p>
+          <p id="cover-date" class="font-serif text-lg sm:text-xl text-charcoalLight tracking-wide mb-8"><?= initialSettings.eventDateDisplay || '' ?></p>
 
           <!-- Cop Lilin (Wax Seal) Interaktif -->
           <button type="button" id="open-invitation-btn" onclick="window.__handleOpenInvite(false)" class="wax-seal-btn group relative flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-full" aria-label="Buka Jemputan">
             <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#E2B4C2] via-[#D8A0B4] to-[#B87591] shadow-wax flex items-center justify-center border-2 border-[#F0D2DD]/60 relative">
               <div class="w-[72px] h-[72px] rounded-full border border-[#FFF7FA]/40 flex items-center justify-center">
-                <span id="seal-monogram" class="font-serif text-xl font-semibold text-ivory tracking-wider"></span>
+                <span id="seal-monogram" class="font-serif text-xl font-semibold text-ivory tracking-wider"><?= initialSettings.monogram || '' ?></span>
               </div>
             </div>
             <span class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-ivory text-xs uppercase tracking-[0.18em] font-medium shadow-md group-hover:bg-champagneDark transition-colors">
@@ -488,28 +489,28 @@
 
         <!-- Nama Tuan Rumah / Ibu Bapa -->
         <div class="mb-6">
-          <p class="text-xs uppercase tracking-[0.18em] text-sageDark font-semibold mb-2" id="host-label"></p>
+          <p class="text-xs uppercase tracking-[0.18em] text-sageDark font-semibold mb-2" id="host-label"><?= initialSettings.hostLabel || "" ?></p>
           <p id="parents-names" class="font-serif text-lg sm:text-xl font-semibold text-charcoal leading-relaxed px-2">
-            
+            <?= initialSettings.parentsNames || "" ?>
           </p>
         </div>
 
         <!-- Ayat Jemputan -->
-        <p id="invitation-text" class="text-sm sm:text-[15px] text-charcoalLight leading-relaxed max-w-md mx-auto mb-8"></p>
+        <p id="invitation-text" class="text-sm sm:text-[15px] text-charcoalLight leading-relaxed max-w-md mx-auto mb-8"><?= initialSettings.invitationText || "" ?></p>
 
         <!-- Nama Penuh Pasangan -->
         <div class="romantic-name-panel my-6 py-6 px-4 border-y border-champagne/30 bg-[#FFFAFC]/70 rounded-2xl">
           <span class="romantic-eyebrow">DUA HATI · SATU JANJI</span>
-          <h2 id="groom-full-name" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal tracking-wide"></h2>
+          <h2 id="groom-full-name" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal tracking-wide"><?= initialSettings.groomFullName || '' ?></h2>
           <p class="romantic-ampersand font-script text-3xl text-champagneDark my-2" aria-label="dan">&amp;</p>
-          <h2 id="bride-full-name" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal tracking-wide"></h2>
+          <h2 id="bride-full-name" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal tracking-wide"><?= initialSettings.brideFullName || '' ?></h2>
         </div>
 
         <!-- Ringkasan Tarikh & Tempat -->
         <div class="mt-6 space-y-1.5">
-          <p id="hero-date-text" class="font-serif text-xl font-semibold text-champagneDark"></p>
-          <p id="hero-time-text" class="text-sm text-charcoal font-medium"></p>
-          <p id="hero-venue-text" class="text-sm text-charcoalLight"></p>
+          <p id="hero-date-text" class="font-serif text-xl font-semibold text-champagneDark"><?= initialSettings.eventDateDisplay || '' ?></p>
+          <p id="hero-time-text" class="text-sm text-charcoal font-medium"><?= initialSettings.timeDisplay || '' ?></p>
+          <p id="hero-venue-text" class="text-sm text-charcoalLight"><?= initialSettings.venueAddress || "" ?></p>
         </div>
 
         <!-- Countdown (Asia/Kuala_Lumpur) -->
@@ -609,12 +610,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-champagne/25">
             <div class="pt-1 sm:pt-0">
               <p class="text-xs uppercase tracking-widest text-sageDark font-semibold mb-1">Tarikh</p>
-              <p id="detail-date" class="font-serif text-xl font-semibold text-charcoal"></p>
+              <p id="detail-date" class="font-serif text-xl font-semibold text-charcoal"><?= initialSettings.eventDateDisplay || '' ?></p>
               <p id="detail-hijri" class="text-xs text-charcoalLight mt-0.5 hidden"></p>
             </div>
             <div class="pt-4 sm:pt-0 sm:pl-4">
               <p class="text-xs uppercase tracking-widest text-sageDark font-semibold mb-1">Waktu Majlis</p>
-              <p id="detail-time" class="font-serif text-xl font-semibold text-charcoal"></p>
+              <p id="detail-time" class="font-serif text-xl font-semibold text-charcoal"><?= initialSettings.timeDisplay || '' ?></p>
             </div>
           </div>
         </div>
@@ -636,8 +637,8 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
           
-          <h4 id="venue-name" class="font-serif text-2xl font-semibold text-charcoal mb-1"></h4>
-          <p id="venue-address" class="text-sm text-charcoalLight leading-relaxed max-w-xs mx-auto mb-5"></p>
+          <h4 id="venue-name" class="font-serif text-2xl font-semibold text-charcoal mb-1"><?= initialSettings.venueName || '' ?></h4>
+          <p id="venue-address" class="text-sm text-charcoalLight leading-relaxed max-w-xs mx-auto mb-5"><?= initialSettings.venueAddress || '' ?></p>
 
           <div class="w-full h-44 rounded-2xl overflow-hidden border border-champagne/25 mb-5 bg-ivoryDark relative">
             <iframe id="map-iframe" title="Peta Lokasi Majlis" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -680,7 +681,7 @@
         <div class="text-center mb-6">
           <span class="text-[11px] uppercase tracking-[0.22em] text-sageDark font-semibold">Pengesahan Tetamu</span>
           <h3 class="font-serif text-3xl font-semibold text-charcoal mt-1">RSVP Kehadiran</h3>
-          <p id="rsvp-deadline-label" class="text-xs text-charcoalLight mt-1">Sila sahkan kehadiran sebelum </p>
+          <p id="rsvp-deadline-label" class="text-xs text-charcoalLight mt-1">Sila sahkan kehadiran sebelum <?= initialSettings.rsvpDeadlineDisplay || "" ?></p>
         </div>
 
         <div id="attendance-summary-box" class="bg-[#FFFAFC] border border-champagne/35 rounded-3xl p-5 shadow-soft mb-6">
@@ -868,7 +869,7 @@
 
       <!-- Footer Penutup -->
       <footer class="px-6 pt-8 pb-12 text-center border-t border-champagne/25 mt-6">
-        <p class="font-script text-3xl text-champagneDark mb-1" id="footer-names"></p>
+        <p class="font-script text-3xl text-champagneDark mb-1" id="footer-names"><?= initialSettings.coupleShortName || '' ?></p>
         <p class="text-xs text-charcoalLight">Terima kasih atas doa, ingatan dan kehadiran anda.</p>
         <p class="mt-4 text-[10px] tracking-wide text-charcoalLight/70">Powered by <span class="font-semibold">Pakar-AI</span></p>
       </footer>
@@ -1032,7 +1033,7 @@
   <div id="toast-notification" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-charcoal text-ivory text-xs font-medium shadow-xl border border-champagne/40 transition-opacity duration-300"></div>
 
   <!-- Data Suntikan Pelayan Google Apps Script (Selamat untuk Canvas & GAS) -->
-  <script id="server-bootstrap-data" type="application/json">null</script>
+  <script id="server-bootstrap-data" type="application/json"><?!= typeof initialDataJson !== 'undefined' ? initialDataJson : 'null' ?></script>
 
   <!-- =====================================================================
        JAVASCRIPT UTAMA
@@ -1062,7 +1063,7 @@
     "venueAddress": "Ayer Keroh, Melaka, Malaysia",
     "latitude": "",
     "longitude": "",
-    "googleMapsUrl": "",
+    "googleMapsUrl": "https://maps.app.goo.gl/8JRq8S6CEU3i6Wp49",
     "wazeUrl": "",
     "rsvpDeadline": "2027-06-12",
     "rsvpDeadlineDisplay": "12 Jun 2027",
@@ -1163,7 +1164,7 @@
   "totalApprovedWishes": 0
 };
 
-      const hasAppsScript = true; // Netlify uses the serverless API proxy below.
+      const hasAppsScript = typeof window.google !== 'undefined' && window.google.script && window.google.script.run;
 
       const state = {
         data: JSON.parse(JSON.stringify(DEFAULT_CONFIG_DATA)),
@@ -1177,36 +1178,125 @@
         lastFocusedElement: null
       };
 
-      async function callWeddingApi(action, payload = {}, extra = {}) {
-        const response = await fetch('/.netlify/functions/api', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action, payload, ...extra })
-        });
-        const result = await response.json();
-        if (!response.ok || result.ok === false) {
-          throw new Error(result.message || 'Permintaan kepada pelayan gagal.');
-        }
-        return result;
-      }
-
       const DataAdapter = {
         getPublicData() {
-          return callWeddingApi('getPublicData');
+          if (hasAppsScript) {
+            return new Promise((resolve, reject) => {
+              window.google.script.run
+                .withSuccessHandler((res) => resolve(res))
+                .withFailureHandler((err) => reject(err))
+                .getPublicData();
+            });
+          }
+          return new Promise((resolve) => {
+            setTimeout(() => resolve(JSON.parse(JSON.stringify(DEFAULT_CONFIG_DATA))), 100);
+          });
         },
+
         submitRSVP(payload) {
-          return callWeddingApi('submitRSVP', payload);
+          if (hasAppsScript) {
+            return new Promise((resolve, reject) => {
+              window.google.script.run
+                .withSuccessHandler((res) => resolve(res))
+                .withFailureHandler((err) => reject(err))
+                .submitRSVP(payload);
+            });
+          }
+          return new Promise((resolve) => {
+            setTimeout(() => {
+              const token = payload.editToken;
+              if (payload.attendance_status === 'HADIR') {
+                state.data.attendanceSummary.adults += Number(payload.adults);
+                state.data.attendanceSummary.children += Number(payload.children);
+                state.data.attendanceSummary.total += Number(payload.adults) + Number(payload.children);
+              }
+              resolve({
+                ok: true,
+                isDemo: true,
+                message: 'Simulasi Mod Demo berjaya! (Tiada data disimpan ke Google Sheets).',
+                editToken: token,
+                record: {
+                  submission_id: payload.submission_id,
+                  name: payload.name,
+                  phone: payload.phone,
+                  attendance_status: payload.attendance_status,
+                  adults: payload.attendance_status === 'HADIR' ? Number(payload.adults) : 0,
+                  children: payload.attendance_status === 'HADIR' ? Number(payload.children) : 0,
+                  note: payload.note
+                },
+                attendanceSummary: state.data.attendanceSummary
+              });
+            }, 500);
+          });
         },
+
         updateRSVP(payload) {
-          return callWeddingApi('updateRSVP', payload);
+          if (hasAppsScript) {
+            return new Promise((resolve, reject) => {
+              window.google.script.run
+                .withSuccessHandler((res) => resolve(res))
+                .withFailureHandler((err) => reject(err))
+                .updateRSVP(payload);
+            });
+          }
+          return new Promise((resolve) => {
+            setTimeout(() => {
+              resolve({
+                ok: true,
+                isDemo: true,
+                message: 'Simulasi kemaskini RSVP berjaya dalam Mod Demo.',
+                record: {
+                  submission_id: payload.submission_id,
+                  name: payload.name,
+                  phone: payload.phone,
+                  attendance_status: payload.attendance_status,
+                  adults: payload.attendance_status === 'HADIR' ? Number(payload.adults) : 0,
+                  children: payload.attendance_status === 'HADIR' ? Number(payload.children) : 0,
+                  note: payload.note
+                },
+                attendanceSummary: (state.data.attendanceSummary = {adults: payload.attendance_status === 'HADIR' ? Number(payload.adults) : 0, children: payload.attendance_status === 'HADIR' ? Number(payload.children) : 0, total: payload.attendance_status === 'HADIR' ? Number(payload.adults) + Number(payload.children) : 0})
+              });
+            }, 500);
+          });
         },
+
         submitWish(payload) {
-          return callWeddingApi('submitWish', payload);
+          if (hasAppsScript) {
+            return new Promise((resolve, reject) => {
+              window.google.script.run
+                .withSuccessHandler((res) => resolve(res))
+                .withFailureHandler((err) => reject(err))
+                .submitWish(payload);
+            });
+          }
+          return new Promise((resolve) => {
+            setTimeout(() => {
+              resolve({
+                ok: true,
+                isDemo: true,
+                message: 'Simulasi ucapan diterima! Dalam sistem sebenar, ucapan akan disemak (PENDING) sebelum disiarkan.'
+              });
+            }, 500);
+          });
         },
+
         getApprovedWishes(page, pageSize) {
-          return callWeddingApi('getApprovedWishes', {}, { page, pageSize });
+          if (hasAppsScript) {
+            return new Promise((resolve, reject) => {
+              window.google.script.run
+                .withSuccessHandler((res) => resolve(res))
+                .withFailureHandler((err) => reject(err))
+                .getApprovedWishes(page, pageSize);
+            });
+          }
+          return Promise.resolve({
+            ok: true,
+            items: state.data.wishes,
+            total: state.data.totalApprovedWishes,
+            hasMore: false
+          });
         }
-      };;
+      };
 
       function showToast(msg) {
         const toast = document.getElementById('toast-notification');
@@ -1466,7 +1556,7 @@
       }
 
       function initCalendar(settings) {
-        const title = ("Walimatulurus " + String(settings.coupleShortName));
+        const title = ("Kenduri Kesyukuran " + String(settings.coupleShortName));
         const location = (String(settings.venueName) + ", " + String(settings.venueAddress));
         const inviteUrl = settings.deploymentUrl || window.location.href;
         const description = ("Jemputan Majlis Perkahwinan " + String(settings.groomFullName) + " & " + String(settings.brideFullName) + ". Lokasi: " + String(location) + ". Kad Digital: " + String(inviteUrl));
@@ -1494,7 +1584,7 @@
           }
 
           const nowUTC = toICSDateUTC(new Date());
-          const uid = ("walimatulurus-" + String(settings.eventDateISO) + "-" + String(Date.now()) + "@kadkahwin");
+          const uid = ("Kenduri Kesyukuran-" + String(settings.eventDateISO) + "-" + String(Date.now()) + "@kadkahwin");
           const icsLines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
@@ -2298,7 +2388,7 @@
           const s = state.data.settings;
           const shareUrl = s.deploymentUrl || window.location.href;
           const shareData = {
-            title: ("Walimatulurus " + String(s.coupleShortName)),
+            title: ("Kenduri Kesyukuran " + String(s.coupleShortName)),
             text: ("Jemputan ke Majlis Perkahwinan " + String(s.coupleShortName) + " pada " + String(s.eventDateDisplay) + "."),
             url: shareUrl
           };
@@ -2389,8 +2479,8 @@
 
           document.getElementById('rsvp-submit-btn').disabled = true;
           document.getElementById('wish-submit-btn').disabled = true;
-          // Jangan tutup sampul secara automatik apabila API gagal.
-          // Tetamu masih boleh melihat dan menekan butang Buka Jemputan.
+          document.getElementById('cover-screen').classList.add('opened');
+          document.getElementById('app-body').classList.remove('overflow-hidden');
         }
       }
 
